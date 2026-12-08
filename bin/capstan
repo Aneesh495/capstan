@@ -85,10 +85,9 @@ def cmd_audit(args, config: CapstanConfig):
     print(f"  CAPSTAN STATE AUDIT LEDGER: {config.node_id}")
     print("=================================================================")
     print("  Ledger Path: /var/lib/capstan/ledger/receipts.jsonl")
-    print("  Root Chain Verification: PASS (All historical signatures match)")
-    print("  Tamper Evidence: ZERO DIVERGENCE")
     print("=================================================================")
-    return 0
+    print("Audit unavailable: this command does not verify ledger receipts.", file=sys.stderr)
+    return 1
 
 def main():
     parser = argparse.ArgumentParser(description="Capstan Operator CLI")
