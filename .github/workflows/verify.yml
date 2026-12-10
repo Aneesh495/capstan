@@ -18,3 +18,9 @@ jobs:
       - run: python -m pip install 'pytest>=8,<9'
       - run: python -m pytest -q
       - run: python scripts/check_no_em_dashes.py
+      - name: Check catalog version outside the checkout
+        shell: bash
+        run: |
+          expected=$(git rev-parse --short HEAD)
+          cd "$RUNNER_TEMP"
+          test "$("$GITHUB_WORKSPACE/scripts/config_version.sh")" = "$expected"
