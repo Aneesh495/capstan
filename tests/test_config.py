@@ -43,3 +43,14 @@ drift_threshold_percent = 8.5
         assert cfg.drift_threshold_percent == 8.5
     finally:
         os.remove(f_path)
+
+
+def test_storage_paths_preserve_literal_percent_characters(tmp_path):
+    settings = tmp_path / "capstan.ini"
+    settings.write_text(
+        "[storage]\ndata_dir = /Volumes/100% full\nledger_dir = /var/lib/%(node)s/ledger\n",
+        encoding="utf-8",
+    )
+    config = CapstanConfig.from_file(settings)
+    assert config.data_dir == "/Volumes/100% full"
+    assert config.ledger_dir == "/var/lib/%(node)s/ledger"
