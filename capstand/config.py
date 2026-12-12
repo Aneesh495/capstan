@@ -30,7 +30,7 @@ class CapstanConfig:
         if not os.path.isfile(path):
             return cfg
 
-        parser = configparser.ConfigParser()
+        parser = configparser.ConfigParser(interpolation=None)
         parser.read(path)
 
         if parser.has_section("node"):
