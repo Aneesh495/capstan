@@ -78,7 +78,7 @@ def cmd_cluster(args, config: CapstanConfig):
     return 0
 
 def cmd_top(args, config: CapstanConfig):
-    return run_tui(once=True)
+    return run_tui(once=True, node_id=config.node_id, cluster=config.cluster_name)
 
 def cmd_audit(args, config: CapstanConfig):
     print("=================================================================")
