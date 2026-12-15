@@ -1,9 +1,8 @@
 """
 Capstan Terminal ASCII Live Dashboard.
-Renders real-time telemetry metrics, Raft consensus status, and convergence DAG.
+Renders a sample operator view labeled with the local configuration.
 """
 
-import sys
 import time
 
 def render_ascii_dashboard(node_id: str = "edge-node-01", cluster: str = "edge-mesh-alpha") -> str:
@@ -12,8 +11,9 @@ def render_ascii_dashboard(node_id: str = "edge-node-01", cluster: str = "edge-m
         "+-----------------------------------------------------------------------------+",
         f"|  CAPSTAN EDGE CONTROL PLANE DASHBOARD           {timestamp}  |",
         "+-----------------------------------------------------------------------------+",
-        f"| Node: {node_id:<20} Cluster: {cluster:<20} Status: CONVERGED  |",
+        f"| Node: {node_id:<20} Cluster: {cluster:<20} |",
         "+-----------------------------------------------------------------------------+",
+        "| Example telemetry and consensus data (not live)                             |",
         "| [TELEMETRY METRICS]                                                         |",
         "|   eBPF Probes: ACTIVE (XDP Line-Rate, Tracepoint latency: 12 us)           |",
         "|   Sampling: 100 Hz | Drift Score: 0.00% [................] In-Sync          |",
@@ -22,9 +22,9 @@ def render_ascii_dashboard(node_id: str = "edge-node-01", cluster: str = "edge-m
         "| [RAFT CONSENSUS QUORUM]                                                     |",
         "|   Role: LEADER | Term: 3 | Commit Index: 142 | Quorum: 3/3 Healthy          |",
         "|   Peers:                                                                    |",
-        "|     * edge-node-01 (10.42.0.1:7000) [LOCAL] [VOTER]                         |",
-        "|     * edge-node-02 (10.42.0.2:7000) [ONLINE] [VOTER] RTT: 1.2ms             |",
-        "|     * edge-node-03 (10.42.0.3:7000) [ONLINE] [VOTER] RTT: 1.5ms             |",
+        "|     * sample-peer-01 (10.42.0.1:7000) [VOTER]                         |",
+        "|     * sample-peer-02 (10.42.0.2:7000) [ONLINE] [VOTER] RTT: 1.2ms             |",
+        "|     * sample-peer-03 (10.42.0.3:7000) [ONLINE] [VOTER] RTT: 1.5ms             |",
         "+-----------------------------------------------------------------------------+",
         "| [PUPPET CATALOG STATE GRAPH]                                                |",
         "|   Site Manifest: manifests/site.pp                                          |",
@@ -32,12 +32,10 @@ def render_ascii_dashboard(node_id: str = "edge-node-01", cluster: str = "edge-m
         "|   Total Resources: 42 | In-Sync: 42 | Changed: 0 | Failed: 0                |",
         "|   Last Merkle Root: 19ae64474340b3f83102a49855c60c4dd4aa4c3a4f8c1ed3...     |",
         "+-----------------------------------------------------------------------------+",
-        "|  Press Ctrl+C to exit interactive view                                      |",
-        "+-----------------------------------------------------------------------------+",
     ]
     return "\n".join(lines)
 
-def run_tui(once: bool = True):
-    out = render_ascii_dashboard()
+def run_tui(once: bool = True, *, node_id: str = "edge-node-01", cluster: str = "edge-mesh-alpha"):
+    out = render_ascii_dashboard(node_id=node_id, cluster=cluster)
     print(out)
     return 0
