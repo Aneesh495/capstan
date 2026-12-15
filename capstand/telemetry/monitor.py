@@ -10,7 +10,7 @@ from typing import Dict, Any, Callable, Optional
 class TelemetryMonitor:
     def __init__(self, drift_threshold_percent: float = 5.0):
         self.drift_threshold_percent = drift_threshold_percent
-        self.last_sample_time = time.time()
+        self.last_sample_time = time.monotonic()
         self.anomaly_callback: Optional[Callable[[Dict[str, Any]], None]] = None
 
     def sample_system_metrics(self) -> Dict[str, Any]:
@@ -18,15 +18,16 @@ class TelemetryMonitor:
         Samples live kernel counters and interface status.
         """
         now = time.time()
+        elapsed_clock = time.monotonic()
         metrics = {
             "timestamp": now,
-            "sample_interval_ms": (now - self.last_sample_time) * 1000.0,
+            "sample_interval_ms": (elapsed_clock - self.last_sample_time) * 1000.0,
             "swappiness": 10,
             "ip_forward": 1,
             "drift_score": 0.0,
             "anomaly_detected": False,
         }
-        self.last_sample_time = now
+        self.last_sample_time = elapsed_clock
 
         # Read actual swappiness if on Linux
         if os.path.isfile("/proc/sys/vm/swappiness"):
