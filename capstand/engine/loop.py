@@ -32,7 +32,7 @@ class ConvergenceEngine:
         5. Verify: Assert post-convergence invariants
         6. Audit: Generate Merkle state tree and append signed receipt
         """
-        start_time = time.time()
+        start_time = time.monotonic()
         self.is_converging = True
 
         try:
@@ -52,7 +52,7 @@ class ConvergenceEngine:
             merkle_tree = MerkleStateTree(resource_leaf_strings)
             self.last_merkle_root = merkle_tree.root_hash
 
-            duration_ms = (time.time() - start_time) * 1000.0
+            duration_ms = (time.monotonic() - start_time) * 1000.0
 
             receipt = ConvergenceReceipt(
                 node_id=self.node_id,
