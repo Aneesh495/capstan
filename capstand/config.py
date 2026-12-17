@@ -3,10 +3,8 @@ Capstan Daemon Configuration Loader.
 Parses INI and JSON configuration files.
 """
 
-import os
 import configparser
 from dataclasses import dataclass
-from typing import Optional
 
 @dataclass
 class CapstanConfig:
@@ -27,11 +25,13 @@ class CapstanConfig:
     @classmethod
     def from_file(cls, path: str) -> "CapstanConfig":
         cfg = cls()
-        if not os.path.isfile(path):
-            return cfg
 
         parser = configparser.ConfigParser(interpolation=None)
-        parser.read(path)
+        try:
+            with open(path, encoding="utf-8") as config_file:
+                parser.read_file(config_file)
+        except FileNotFoundError:
+            return cfg
 
         if parser.has_section("node"):
             cfg.node_id = parser.get("node", "id", fallback=cfg.node_id)
