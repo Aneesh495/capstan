@@ -54,3 +54,16 @@ def test_storage_paths_preserve_literal_percent_characters(tmp_path):
     config = CapstanConfig.from_file(settings)
     assert config.data_dir == "/Volumes/100% full"
     assert config.ledger_dir == "/var/lib/%(node)s/ledger"
+
+
+def test_existing_non_file_config_does_not_silently_load_defaults(tmp_path):
+    import pytest
+
+    settings = tmp_path / "capstan.ini"
+    settings.mkdir()
+    with pytest.raises(IsADirectoryError):
+        CapstanConfig.from_file(settings)
+
+
+def test_absent_default_config_still_uses_builtin_settings(tmp_path):
+    assert CapstanConfig.from_file(tmp_path / "absent.ini") == CapstanConfig()
