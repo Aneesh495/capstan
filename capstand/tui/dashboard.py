@@ -33,7 +33,18 @@ def render_ascii_dashboard(node_id: str = "edge-node-01", cluster: str = "edge-m
         "|   Last Merkle Root: 19ae64474340b3f83102a49855c60c4dd4aa4c3a4f8c1ed3...     |",
         "+-----------------------------------------------------------------------------+",
     ]
-    return "\n".join(lines)
+    identity = f" Node: {node_id}   Cluster: {cluster}"
+    if len(identity) > 76:
+        identity_lines = [f" Node: {node_id}", f" Cluster: {cluster}"]
+    else:
+        identity_lines = [identity]
+    lines[3:4] = [f"|{line}|" for line in identity_lines]
+    width = max(77, *(len(line[1:-1].rstrip()) + 1
+                      for line in lines if line.startswith("|")))
+    border = "+" + "-" * width + "+"
+    return "\n".join(border if line.startswith("+")
+                     else "|" + line[1:-1].rstrip().ljust(width) + "|"
+                     for line in lines)
 
 def run_tui(once: bool = True, *, node_id: str = "edge-node-01", cluster: str = "edge-mesh-alpha"):
     out = render_ascii_dashboard(node_id=node_id, cluster=cluster)
