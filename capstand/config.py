@@ -51,6 +51,9 @@ class CapstanConfig:
             cfg.staging_dir = parser.get("storage", "staging_dir", fallback=cfg.staging_dir)
             cfg.ledger_dir = parser.get("storage", "ledger_dir", fallback=cfg.ledger_dir)
 
+        if cfg.convergence_interval_sec < 1:
+            raise ValueError("engine.convergence_interval_sec must be at least 1 second")
+
         if parser.has_section("telemetry"):
             cfg.enable_ebpf = parser.getboolean("telemetry", "enable_ebpf", fallback=cfg.enable_ebpf)
             cfg.drift_threshold_percent = parser.getfloat("telemetry", "drift_threshold_percent", fallback=cfg.drift_threshold_percent)
