@@ -4,6 +4,7 @@ Parses INI and JSON configuration files.
 """
 
 import configparser
+import math
 from dataclasses import dataclass
 
 @dataclass
@@ -53,5 +54,7 @@ class CapstanConfig:
         if parser.has_section("telemetry"):
             cfg.enable_ebpf = parser.getboolean("telemetry", "enable_ebpf", fallback=cfg.enable_ebpf)
             cfg.drift_threshold_percent = parser.getfloat("telemetry", "drift_threshold_percent", fallback=cfg.drift_threshold_percent)
+            if not math.isfinite(cfg.drift_threshold_percent):
+                raise ValueError("telemetry.drift_threshold_percent must be finite")
 
         return cfg
