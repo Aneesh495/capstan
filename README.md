@@ -221,7 +221,7 @@ cd capstan
 # Trigger an immediate atomic state convergence pass
 ./bin/capstan apply
 
-# Inspect distributed Raft consensus cluster and peers
+# Show a simulated Raft peer and quorum snapshot (not live)
 ./bin/capstan cluster
 
 # Display cryptographic state receipts and Merkle root audit ledger
