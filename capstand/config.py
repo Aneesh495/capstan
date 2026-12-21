@@ -59,5 +59,7 @@ class CapstanConfig:
             cfg.drift_threshold_percent = parser.getfloat("telemetry", "drift_threshold_percent", fallback=cfg.drift_threshold_percent)
             if not math.isfinite(cfg.drift_threshold_percent):
                 raise ValueError("telemetry.drift_threshold_percent must be finite")
+            if not 0.1 <= cfg.drift_threshold_percent <= 100.0:
+                raise ValueError("telemetry.drift_threshold_percent must be between 0.1 and 100")
 
         return cfg
