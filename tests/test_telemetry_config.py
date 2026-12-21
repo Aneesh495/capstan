@@ -23,6 +23,17 @@ class TelemetryConfigTest(unittest.TestCase):
             ):
                 self.load_threshold(value)
 
+    def test_out_of_range_thresholds_are_rejected(self):
+        for value in ("-5", "0", "0.09", "100.01"):
+            with self.subTest(value=value), self.assertRaisesRegex(
+                ValueError, "drift_threshold_percent must be between"
+            ):
+                self.load_threshold(value)
+
+    def test_documented_threshold_endpoints_are_allowed(self):
+        self.assertEqual(self.load_threshold("0.1"), 0.1)
+        self.assertEqual(self.load_threshold("100"), 100.0)
+
     def test_finite_threshold_is_unchanged(self):
         self.assertEqual(self.load_threshold("8.5"), 8.5)
 
