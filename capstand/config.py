@@ -51,6 +51,10 @@ class CapstanConfig:
             cfg.staging_dir = parser.get("storage", "staging_dir", fallback=cfg.staging_dir)
             cfg.ledger_dir = parser.get("storage", "ledger_dir", fallback=cfg.ledger_dir)
 
+        # Match the catalog schema: Stdlib::Port = Integer[0, 65535].
+        if not 0 <= cfg.api_port <= 65535:
+            raise ValueError("engine.api_port must be between 0 and 65535")
+
         if cfg.convergence_interval_sec < 1:
             raise ValueError("engine.convergence_interval_sec must be at least 1 second")
 
