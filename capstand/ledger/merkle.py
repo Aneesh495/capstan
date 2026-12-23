@@ -86,7 +86,9 @@ class MerkleStateTree:
         for sibling_hash, direction in proof:
             if direction == "R":
                 current = sha256((current + sibling_hash).encode("utf-8"))
-            else:
+            elif direction == "L":
                 current = sha256((sibling_hash + current).encode("utf-8"))
+            else:
+                return False
 
         return current == expected_root
