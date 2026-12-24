@@ -56,4 +56,8 @@ class ConvergenceReceipt:
             signature=data.get("signature"),
         )
         receipt.timestamp = data.get("timestamp", receipt.timestamp)
+        if not data.get("signature"):
+            # The simulated digest binds the restored timestamp, not the
+            # constructor wall clock. Preserve supplied signatures as-is.
+            receipt.signature = receipt._generate_simulated_sig()
         return receipt
