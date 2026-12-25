@@ -3,7 +3,8 @@ Directed Acyclic Graph (DAG) for Resource Dependency Resolution.
 Implements cycle detection and topological sorting via Kahn's algorithm.
 """
 
-from typing import Dict, List, Set, Optional
+from heapq import heapify, heappop, heappush
+from typing import Dict, List, Set
 
 class CycleError(Exception):
     pass
@@ -38,21 +39,21 @@ class DependencyDAG:
         """
         in_deg = dict(self.in_degree)
         zero_in_degree = [node for node in self.nodes if in_deg[node] == 0]
+        heapify(zero_in_degree)
         sorted_order = []
 
         while zero_in_degree:
             # Deterministic ordering for reproducibility
-            zero_in_degree.sort()
-            curr = zero_in_degree.pop(0)
+            curr = heappop(zero_in_degree)
             sorted_order.append(curr)
 
             for neighbor in self.edges.get(curr, set()):
                 in_deg[neighbor] -= 1
                 if in_deg[neighbor] == 0:
-                    zero_in_degree.append(neighbor)
+                    heappush(zero_in_degree, neighbor)
 
         if len(sorted_order) != len(self.nodes):
-            remaining = set(self.nodes) - set(sorted_order)
+            remaining = sorted(self.nodes - set(sorted_order))
             raise CycleError(f"Dependency cycle detected among resources: {remaining}")
 
         return sorted_order
